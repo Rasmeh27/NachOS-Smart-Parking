@@ -1,0 +1,17 @@
+{
+  "name": "nachos-smart-parking",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NachOS Smart Parking: gestion de estacionamientos con vision artificial y gemelo digital 3D",
+  "packageManager": "pnpm@12.18.0",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "dev": "pnpm --filter @nachos/web dev",
+    "build": "pnpm --filter @nachos/web build",
+    "preview": "pnpm --filter @nachos/web preview",
+    "typecheck": "pnpm --filter @nachos/web typecheck",
+    "test": "pnpm --filter @nachos/web test",
+    "visual": "pnpm --filter @nachos/web visual",
+    "e2e": "pnpm --filter @nachos/web e2e"
+  }
+}

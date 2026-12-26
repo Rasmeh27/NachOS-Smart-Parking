@@ -1,0 +1,10 @@
+# Comun a CPU y GPU. No se instala directamente: usa requirements.txt o requirements-gpu.txt.
+fastapi==0.168.5
+uvicorn[standard]==0.58.0
+httpx==0.29.0
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-multipart==0.0.37
+scipy==1.18.1

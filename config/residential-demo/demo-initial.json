@@ -1,0 +1,21 @@
+{
+  "$comment": "Estado inicial de la DEMO basado en las fotografias. Datos simulados: occupiedMinutes es ilustrativo.",
+  "spots": [
+    { "id": "A-01", "status": "OCCUPIED", "vehicle": { "type": "compactSuv", "color": "#23405c", "label": "SUV azul oscuro" }, "occupiedMinutes": 212 },
+    { "id": "A-02", "status": "OCCUPIED", "vehicle": { "type": "jeepeta", "color": "#eceae4", "label": "Jeepeta blanca" }, "occupiedMinutes": 84.6 },
+    { "id": "A-03", "status": "AVAILABLE", "availableMinutes": 12 },
+    { "id": "A-04", "status": "OCCUPIED", "vehicle": { "type": "suv", "color": "#6d7076", "label": "SUV gris" }, "occupiedMinutes": 47 },
+    { "id": "B-01", "status": "OCCUPIED", "vehicle": { "type": "sedan", "color": "#4d1f2f", "label": "Sedán vino", "reversed": true }, "occupiedMinutes": 158 },
+    { "id": "B-02", "status": "OCCUPIED", "vehicle": { "type": "sedan", "color": "#b8a78a", "label": "Sedán beige" }, "occupiedMinutes": 26 },
+    { "id": "B-03", "status": "OCCUPIED", "vehicle": { "type": "suv", "color": "#f1f1ef", "label": "SUV blanca" }, "occupiedMinutes": 301, "arrivalKnown": false },
+    { "id": "B-04", "status": "UNKNOWN", "reason": "low_visibility", "vehicle": { "type": "compactSuv", "color": "#17181b", "label": "Vehículo negro parcialmente visible" } }
+  ],
+  "arrivals": [
+    { "type": "sedan", "color": "#8d9197", "label": "Sedán gris" },
+    { "type": "compact", "color": "#f0efec", "label": "Compacto blanco" },
+    { "type": "suv", "color": "#1b1c20", "label": "SUV negra" },
+    { "type": "compactSuv", "color": "#2a4668", "label": "SUV compacta azul" },
+    { "type": "sedan", "color": "#c2b196", "label": "Sedán beige" },
+    { "type": "compact", "color": "#5a2233", "label": "Compacto vino" }
+  ]
+}

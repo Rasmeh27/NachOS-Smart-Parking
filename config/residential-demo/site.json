@@ -1,0 +1,209 @@
+{
+  "$comment": "Escenario editable. Unidades: metros. x = este, z = sur, y = arriba. rotationDeg = rumbo de la nariz del vehiculo (0 = norte, 90 = este). Medidas ESTIMADAS a partir de fotografias, no levantadas en sitio. Ver docs/EDITAR_RESIDENCIAL.md",
+  "id": "residential-demo",
+  "publicName": "Residencial Demo",
+  "timezone": "America/Santo_Domingo",
+  "dimensionsAreEstimated": true,
+  "bounds": { "minX": -24.5, "maxX": 22.5, "minZ": -24, "maxZ": 21.5 },
+  "sun": { "azimuthDeg": 212, "elevationDeg": 52, "intensity": 3.4 },
+  "zones": [
+    { "id": "A", "name": "Zona A", "cameraId": "cam-01", "description": "Junto al Edificio Este" },
+    { "id": "B", "name": "Zona B", "cameraId": "cam-02", "description": "Junto al Edificio Oeste" }
+  ],
+  "cameras": [
+    { "id": "cam-01", "name": "Cámara Zona A", "position": [1.2, 9.4, -9.2], "target": [6.4, 0, -1.6], "fovDeg": 62 },
+    { "id": "cam-02", "name": "Cámara Zona B", "position": [0.4, 9.4, -9.2], "target": [-6.6, 0, -1.4], "fovDeg": 62 }
+  ],
+  "spots": [
+    { "id": "A-01", "zoneId": "A", "position": [6.1, 0.7], "rotationDeg": 90, "size": [2.6, 5.0] },
+    { "id": "A-02", "zoneId": "A", "position": [6.1, -1.9], "rotationDeg": 90, "size": [2.6, 5.0] },
+    { "id": "A-03", "zoneId": "A", "position": [6.1, -4.5], "rotationDeg": 90, "size": [2.6, 5.0] },
+    { "id": "A-04", "zoneId": "A", "position": [6.1, -7.1], "rotationDeg": 90, "size": [2.6, 5.0] },
+    { "id": "B-01", "zoneId": "B", "position": [-6.1, 0.7], "rotationDeg": 270, "size": [2.6, 5.0] },
+    { "id": "B-02", "zoneId": "B", "position": [-6.1, -1.9], "rotationDeg": 270, "size": [2.6, 5.0] },
+    { "id": "B-03", "zoneId": "B", "position": [-6.1, -4.5], "rotationDeg": 270, "size": [2.6, 5.0] },
+    { "id": "B-04", "zoneId": "B", "position": [-6.1, -7.1], "rotationDeg": 270, "size": [2.6, 5.0] }
+  ],
+  "traffic": {
+    "$comment": "Pose de entrada y salida del recinto: [x, z, rumboDeg]. El planificador calcula la maniobra evitando los obstaculos.",
+    "entry": [-20.5, 5.9, 90],
+    "exit": [-20.5, 5.4, 270],
+    "drivable": [
+      { "x": [-26.5, -10], "z": [3.4, 8.0] },
+      { "x": [-10, 10], "z": [-8.7, 8.1] }
+    ]
+  },
+  "ground": {
+    "asphalt": [
+      { "x": [-26.5, 11], "z": [-10, 9.5] },
+      { "x": [9, 22.5], "z": [-24, -8.5] }
+    ],
+    "sidewalks": [
+      { "x": [-10, 9], "z": [-10, -8.7] },
+      { "x": [-12, 10], "z": [8.1, 9.5] },
+      { "x": [4.4, 10], "z": [6.7, 8.1] },
+      { "x": [-21, -10], "z": [2.6, 3.4] },
+      { "x": [8.7, 10], "z": [2.2, 6.7] }
+    ],
+    "planters": [
+      { "x": [8.75, 10], "z": [-8.5, -3.4], "plants": "hedge" },
+      { "x": [8.75, 10], "z": [-3.0, 2.2], "plants": "tropical" },
+      { "x": [-10, -8.75], "z": [-9.3, -4.2], "plants": "tropical" },
+      { "x": [-10, -8.75], "z": [-3.8, 2.4], "plants": "mixed" },
+      { "x": [-10, -4.6], "z": [2.35, 2.75], "plants": "none" },
+      { "x": [1.0, 3.8], "z": [8.75, 9.5], "plants": "flowers" },
+      { "x": [-12, -5.6], "z": [8.75, 9.5], "plants": "hedge" }
+    ],
+    "lawns": [
+      { "x": [-24.5, -21], "z": [-24, 2.6] },
+      { "x": [-24.5, -12], "z": [10.2, 21.5] },
+      { "x": [14.2, 22.5], "z": [10.2, 21.5] }
+    ]
+  },
+  "props": {
+    "palms": [
+      { "position": [-22.6, -1.5], "height": 6.2 },
+      { "position": [-22.8, -8.5], "height": 7.1 },
+      { "position": [-14.6, 12.6], "height": 6.6 },
+      { "position": [-18.4, 16.2], "height": 5.6 },
+      { "position": [18.2, 13.2], "height": 6.4 },
+      { "position": [9.4, 1.4], "height": 3.3 }
+    ],
+    "lamps": [
+      { "position": [-4.9, 2.55], "height": 4.2, "headingDeg": 90 },
+      { "position": [9.4, -8.2], "height": 4.0, "headingDeg": 270 }
+    ]
+  },
+  "palette": {
+    "wall": "#ecd3a2",
+    "wallAlt": "#e6c993",
+    "teal": "#9db8ad",
+    "trim": "#f6ecd8",
+    "roof": "#d9d5cd",
+    "awningGreen": "#256f5c",
+    "awningRed": "#963c47",
+    "awningMaroon": "#5b2a2e",
+    "metal": "#3a3836",
+    "glass": "#2c3a44",
+    "door": "#4a3b33"
+  },
+  "buildings": [
+    {
+      "id": "norte", "name": "Edificio Norte", "footprint": { "x": [-10, 9], "z": [-21, -10] },
+      "floors": 4, "floorHeight": 2.9, "awning": "awningRed", "cutHeight": 1.15,
+      "roof": { "bulkhead": { "u": 0.46, "v": 0.5, "w": 4.2, "d": 3.4, "h": 2.3 }, "tanks": 3, "units": 3 },
+      "facades": {
+        "south": [
+          { "type": "balcony", "at": 1.0, "width": 3.8, "depth": 1.35, "rail": "belly" },
+          { "type": "window", "at": 5.7, "width": 1.3, "height": 1.15, "sill": 1.0, "awning": "slope" },
+          { "type": "entrance", "at": 8.3, "width": 2.6 },
+          { "type": "window", "at": 12.1, "width": 1.3, "height": 1.15, "sill": 1.0, "awning": "slope" },
+          { "type": "balcony", "at": 14.2, "width": 3.8, "depth": 1.35, "rail": "belly" }
+        ],
+        "north": [ { "type": "windowRow", "at": 1.4, "count": 6, "spacing": 3.0, "width": 1.4, "height": 1.2, "sill": 0.95 } ],
+        "east": [
+          { "type": "window", "at": 1.6, "width": 1.5, "height": 1.2, "sill": 0.95, "grille": true },
+          { "type": "window", "at": 4.9, "width": 0.8, "height": 0.8, "sill": 1.3, "grille": true },
+          { "type": "window", "at": 7.7, "width": 1.5, "height": 1.2, "sill": 0.95, "grille": true, "awning": "slope", "floors": [1, 2] },
+          { "type": "window", "at": 7.7, "width": 1.5, "height": 1.2, "sill": 0.95, "grille": true, "floors": [0, 3] },
+          { "type": "ac", "at": 4.8, "floors": [1, 2, 3], "y": 0.25 }
+        ],
+        "west": [ { "type": "windowRow", "at": 1.5, "count": 3, "spacing": 3.2, "width": 1.4, "height": 1.2, "sill": 0.95 } ]
+      }
+    },
+    {
+      "id": "este", "name": "Edificio Este", "footprint": { "x": [10, 20.5], "z": [-8.5, 9.5] },
+      "floors": 4, "floorHeight": 2.9, "awning": "awningGreen", "cutHeight": 1.15,
+      "roof": { "bulkhead": { "u": 0.55, "v": 0.6, "w": 3.6, "d": 3.8, "h": 2.3 }, "tanks": 3, "units": 2 },
+      "facades": {
+        "west": [
+          { "type": "window", "at": 1.3, "width": 1.3, "height": 1.15, "sill": 1.0, "awning": "barrel" },
+          { "type": "balcony", "at": 3.7, "width": 3.9, "depth": 1.35, "rail": "solidCorner" },
+          { "type": "window", "at": 8.6, "width": 1.3, "height": 1.15, "sill": 1.0, "awning": "barrel" },
+          { "type": "balcony", "at": 10.9, "width": 3.7, "depth": 1.35, "rail": "belly" },
+          { "type": "entrance", "at": 15.5, "width": 2.2 }
+        ],
+        "north": [
+          { "type": "window", "at": 1.4, "width": 1.5, "height": 1.2, "sill": 0.95, "grille": true },
+          { "type": "window", "at": 4.8, "width": 0.8, "height": 0.8, "sill": 1.3, "grille": true },
+          { "type": "window", "at": 7.4, "width": 1.5, "height": 1.2, "sill": 0.95, "grille": true, "awning": "slope" }
+        ],
+        "east": [ { "type": "windowRow", "at": 1.4, "count": 5, "spacing": 3.4, "width": 1.5, "height": 1.2, "sill": 0.95 } ],
+        "south": [ { "type": "windowRow", "at": 1.5, "count": 3, "spacing": 3.1, "width": 1.4, "height": 1.2, "sill": 0.95 } ]
+      }
+    },
+    {
+      "id": "sur", "name": "Edificio Sur", "footprint": { "x": [-12, 14], "z": [9.5, 19.5] },
+      "floors": 4, "floorHeight": 2.9, "awning": "awningGreen", "cutHeight": 1.15,
+      "roof": { "bulkhead": { "u": 0.4, "v": 0.5, "w": 4.2, "d": 3.4, "h": 2.3 }, "tanks": 4, "units": 3 },
+      "facades": {
+        "north": [
+          { "type": "entrance", "at": 4.2, "width": 2.0 },
+          { "type": "balcony", "at": 6.6, "width": 3.6, "depth": 1.3, "rail": "bars" },
+          { "type": "window", "at": 10.7, "width": 1.3, "height": 1.15, "sill": 1.0, "awning": "slope" },
+          { "type": "window", "at": 12.9, "width": 1.3, "height": 1.15, "sill": 1.0, "awning": "slope" },
+          { "type": "balcony", "at": 14.7, "width": 3.6, "depth": 1.3, "rail": "belly" },
+          { "type": "entrance", "at": 18.7, "width": 2.0 },
+          { "type": "window", "at": 21.5, "width": 1.2, "height": 1.15, "sill": 1.0, "grille": true },
+          { "type": "window", "at": 23.9, "width": 1.2, "height": 1.15, "sill": 1.0, "grille": true }
+        ],
+        "south": [
+          { "type": "balcony", "at": 2.4, "width": 3.6, "depth": 1.3, "rail": "belly" },
+          { "type": "windowRow", "at": 7.4, "count": 4, "spacing": 3.0, "width": 1.4, "height": 1.15, "sill": 1.0 },
+          { "type": "balcony", "at": 20.0, "width": 3.6, "depth": 1.3, "rail": "belly" }
+        ],
+        "west": [
+          { "type": "window", "at": 1.6, "width": 1.3, "height": 1.15, "sill": 1.0, "grille": true },
+          { "type": "window", "at": 4.6, "width": 0.8, "height": 0.8, "sill": 1.3, "grille": true },
+          { "type": "window", "at": 7.0, "width": 1.3, "height": 1.15, "sill": 1.0, "grille": true, "awning": "slope" }
+        ],
+        "east": [ { "type": "windowRow", "at": 1.5, "count": 3, "spacing": 2.9, "width": 1.3, "height": 1.15, "sill": 1.0 } ]
+      }
+    },
+    {
+      "id": "oeste", "name": "Edificio Oeste", "footprint": { "x": [-20.5, -10], "z": [-9.5, 2.6] },
+      "floors": 4, "floorHeight": 2.9, "awning": "awningMaroon", "cutHeight": 1.0,
+      "roof": { "bulkhead": { "u": 0.4, "v": 0.45, "w": 3.6, "d": 3.4, "h": 2.3 }, "tanks": 2, "units": 3 },
+      "facades": {
+        "east": [
+          { "type": "window", "at": 1.0, "width": 1.5, "height": 1.35, "sill": 0.85, "grille": true, "floors": [0, 2, 3] },
+          { "type": "window", "at": 1.0, "width": 1.5, "height": 1.2, "sill": 0.85, "grille": true, "awning": "slope", "floors": [1] },
+          { "type": "window", "at": 4.2, "width": 0.8, "height": 0.8, "sill": 1.25, "grille": true, "floors": [0, 2, 3] },
+          { "type": "window", "at": 4.2, "width": 0.8, "height": 0.8, "sill": 1.25, "grille": true, "awning": "slope", "floors": [1] },
+          { "type": "window", "at": 6.6, "width": 1.6, "height": 1.2, "sill": 0.95, "grille": true, "awning": "slope", "floors": [0, 1] },
+          { "type": "window", "at": 6.6, "width": 1.6, "height": 1.5, "sill": 0.8, "grille": true, "floors": [2, 3] },
+          { "type": "window", "at": 9.2, "width": 2.3, "height": 1.3, "sill": 0.9, "grille": true },
+          { "type": "ac", "at": 0.1, "floors": [1], "y": -0.35 },
+          { "type": "ac", "at": 5.2, "floors": [1], "y": -0.35 },
+          { "type": "ac", "at": 8.3, "floors": [1], "y": -0.3 },
+          { "type": "ac", "at": 8.25, "floors": [2], "y": 0.35 }
+        ],
+        "south": [
+          { "type": "window", "at": 1.5, "width": 1.4, "height": 1.2, "sill": 0.95, "grille": true },
+          { "type": "entrance", "at": 4.2, "width": 2.2 },
+          { "type": "window", "at": 7.7, "width": 1.4, "height": 1.2, "sill": 0.95, "grille": true }
+        ],
+        "west": [
+          { "type": "balcony", "at": 1.0, "width": 3.6, "depth": 1.3, "rail": "belly" },
+          { "type": "window", "at": 5.6, "width": 1.2, "height": 1.15, "sill": 1.0, "awning": "slope" },
+          { "type": "balcony", "at": 7.6, "width": 3.6, "depth": 1.3, "rail": "belly" }
+        ],
+        "north": [ { "type": "windowRow", "at": 1.5, "count": 3, "spacing": 3.0, "width": 1.4, "height": 1.2, "sill": 0.95 } ]
+      }
+    },
+    {
+      "id": "noroeste", "name": "Edificio Noroeste", "footprint": { "x": [-20.5, -11.5], "z": [-22.5, -11.8] },
+      "floors": 4, "floorHeight": 2.9, "awning": "awningMaroon", "cutHeight": 1.15,
+      "roof": { "bulkhead": { "u": 0.5, "v": 0.5, "w": 3.4, "d": 3.2, "h": 2.2 }, "tanks": 2, "units": 2 },
+      "facades": {
+        "south": [ { "type": "windowRow", "at": 1.2, "count": 3, "spacing": 2.7, "width": 1.3, "height": 1.15, "sill": 1.0 } ],
+        "north": [ { "type": "windowRow", "at": 1.2, "count": 3, "spacing": 2.7, "width": 1.3, "height": 1.15, "sill": 1.0 } ],
+        "east": [ { "type": "windowRow", "at": 1.4, "count": 3, "spacing": 3.2, "width": 1.3, "height": 1.15, "sill": 1.0 } ],
+        "west": [
+          { "type": "balcony", "at": 0.8, "width": 3.4, "depth": 1.3, "rail": "belly" },
+          { "type": "balcony", "at": 6.4, "width": 3.4, "depth": 1.3, "rail": "belly" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Inferencia en NVIDIA (CUDA 13). Incluye CUDA y cuDNN: no hace falta instalar el CUDA Toolkit.
+# onnxruntime y onnxruntime-gpu no pueden convivir en el mismo entorno.
+-r requirements-base.txt
+onnxruntime-gpu[cuda,cudnn]==1.32.0
+nvidia-cuda-runtime==13.5.76
+nvidia-cudnn-cu13==9.29.0.40
+nvidia-cublas==13.11.0.59
+nvidia-cufft==12.5.0.65
+nvidia-curand==10.4.5.76
+nvidia-cuda-nvrtc==13.5.79
+nvidia-nvjitlink==13.5.79

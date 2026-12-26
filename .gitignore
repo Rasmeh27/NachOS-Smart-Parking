@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+.env
+.env.local
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Material privado: fotografias reales, calibraciones locales, videos de prueba
+/private/
+/services/vision/data/
+/services/vision/models/*.onnx
+
+# Capturas y resultados de validacion local
+/.artifacts/
+/.claude/settings.local.json
+*.log

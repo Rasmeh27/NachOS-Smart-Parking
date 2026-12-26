@@ -1,0 +1,13 @@
+[tool.pytest.ini_options]
+testpaths = ["app/tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+# Accented text is intentional, and Pydantic copies mutable defaults.
+ignore = ["RUF001", "RUF002", "RUF003", "RUF012"]

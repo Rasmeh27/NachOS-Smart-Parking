@@ -1,0 +1,184 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+
+@theme {
+  --font-sans: 'Geist Variable', 'Inter', system-ui, sans-serif;
+
+  --color-primary: #9639fe;
+  --color-primary-dark: #7a1fdf;
+  --color-primary-light: #c79bff;
+  --color-lavender: #ead9ff;
+  --color-brand-blue: #517ff6;
+  --color-canvas: #faf8f5;
+  --color-surface: #ffffff;
+  --color-ink: #121214;
+  --color-muted: #45454f;
+  --color-line: rgb(24 18 40 / 0.1);
+  --color-available: #16a36a;
+  --color-occupied: #64748b;
+  --color-warning: #e9a23b;
+  --color-critical: #e05252;
+  --color-unknown: #8b8b96;
+
+  --radius-panel: 26px;
+  --radius-card: 18px;
+
+  --shadow-float: 0 1px 2px rgb(30 12 60 / 0.05), 0 18px 44px -18px rgb(30 12 60 / 0.34);
+  --shadow-card: 0 1px 2px rgb(30 12 60 / 0.05), 0 8px 20px -12px rgb(30 12 60 / 0.22);
+
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.26, 1);
+}
+
+/* Vidrio: cuanto menos puede el equipo, mas opaco y barato es el material */
+:root {
+  --glass-top: rgb(255 255 255 / 0.74);
+  --glass-bottom: rgb(255 255 255 / 0.6);
+  --glass-filter: blur(16px) saturate(1.7);
+}
+:root[data-glass='blur'] {
+  --glass-top: rgb(255 255 255 / 0.8);
+  --glass-bottom: rgb(255 255 255 / 0.68);
+  --glass-filter: blur(12px) saturate(1.5);
+}
+:root[data-glass='solid'] {
+  --glass-top: rgb(255 255 255 / 0.97);
+  --glass-bottom: rgb(255 255 255 / 0.94);
+  --glass-filter: none;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+  button,
+  [role='button'],
+  select,
+  label:has(input) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-lavender);
+  }
+}
+
+@utility panel {
+  background: linear-gradient(160deg, var(--glass-top), var(--glass-bottom));
+  backdrop-filter: var(--glass-filter);
+  border-radius: var(--radius-panel);
+  /* Canto iluminado arriba a la izquierda y reflejo opuesto abajo a la derecha */
+  box-shadow:
+    inset 1.5px 1.5px 1px -1px rgb(255 255 255 / 0.98),
+    inset -1.5px -1.5px 1px -1px rgb(255 255 255 / 0.75),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.55),
+    inset 0 0 18px 1px rgb(255 255 255 / 0.28),
+    0 0 0 0.5px rgb(30 12 60 / 0.1),
+    0 2px 6px rgb(30 12 60 / 0.05),
+    0 22px 50px -20px rgb(30 12 60 / 0.38);
+
+  :root[data-glass='lens'] & {
+    backdrop-filter: var(--glass-lens, blur(13px)) saturate(1.65) brightness(1.04);
+  }
+}
+
+/* Hoja de contenido: mismo vidrio, con mas cuerpo porque lleva tablas y graficos */
+@utility sheet {
+  background: linear-gradient(160deg, rgb(252 250 248 / 0.9), rgb(249 246 250 / 0.82));
+  backdrop-filter: blur(26px) saturate(1.6);
+  border-radius: var(--radius-panel);
+  box-shadow:
+    inset 1.5px 1.5px 1px -1px #fff,
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.6),
+    0 0 0 0.5px rgb(30 12 60 / 0.1),
+    0 22px 60px -20px rgb(30 12 60 / 0.4);
+
+  :root[data-glass='solid'] & {
+    background: var(--color-canvas);
+    backdrop-filter: none;
+  }
+}
+
+/* Piezas apoyadas sobre el vidrio. Sin filtro propio: anidar desenfoques encarece y ensucia */
+@utility tile {
+  background: linear-gradient(170deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.56));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    0 0 0 0.5px rgb(30 12 60 / 0.09),
+    0 6px 16px -12px rgb(30 12 60 / 0.35);
+}
+
+@utility well {
+  background: rgb(30 14 60 / 0.07);
+  box-shadow:
+    inset 0 1px 2px rgb(30 12 60 / 0.09),
+    0 0.5px 0 rgb(255 255 255 / 0.7);
+}
+
+/* Vidrio tenido con el morado de marca */
+@utility tint {
+  color: #fff;
+  background: linear-gradient(180deg, #a552ff, #8a2bf2);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 -1px 0 rgb(60 0 130 / 0.25),
+    0 10px 22px -12px rgb(150 57 254 / 0.85);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility scroll-soft {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(30 12 60 / 0.2) transparent;
+}
+
+@keyframes logo-line {
+  0%,
+  100% {
+    transform: scale(0.35);
+  }
+  50% {
+    transform: scale(1);
+  }
+}
+.logo-loading path:last-child {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: logo-line 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-top: rgb(255 255 255 / 0.98);
+    --glass-bottom: rgb(255 255 255 / 0.96);
+  }
+}

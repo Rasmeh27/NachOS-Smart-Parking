@@ -1,0 +1,23 @@
+# Solo PostgreSQL. Es opcional: sin DATABASE_URL la API usa SQLite.
+name: nachos-smart-parking
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nachos_parking}
+      POSTGRES_USER: ${POSTGRES_USER:-nachos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nachos_dev}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5440}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+volumes:
+  postgres-data:
